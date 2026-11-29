@@ -6,7 +6,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
-from ..nlu.preprocess import normalize
+from ...nlu.preprocess import normalize
 
 SO_THICH = {
     "thich_lap_trinh": ["lập trình", "code", "viết code", "phần mềm", "làm app", "web",

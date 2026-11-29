@@ -1,6 +1,6 @@
-# Kịch bản kiểm thử end-to-end Chức năng 4 (mục 7.9 HUONG_DAN_DO_AN).
-# Chạy:  python -m src.chatbot.danh_gia          (mô hình Keras trong models/)
-#        python -m src.chatbot.danh_gia --backend nb
+# Kịch bản kiểm thử end-to-end Chức năng 4 (mục 7.9 đề bài).
+# Chạy:  python -m src.app.chatbot.danh_gia          (mô hình Keras trong models/)
+#        python -m src.app.chatbot.danh_gia --backend nb
 #
 # Mỗi hội thoại là một chuỗi lượt dùng chung DialogueState (kiểm tra ngữ cảnh và luồng nhiều lượt).
 # Trường của một lượt (đều tùy chọn, trừ "noi"):

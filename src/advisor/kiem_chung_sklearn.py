@@ -8,7 +8,7 @@ from sklearn.tree import DecisionTreeClassifier, export_text, plot_tree
 
 GOC = Path(__file__).resolve().parents[2]
 DU_LIEU = GOC / "data" / "survey.csv"
-HINH = GOC / "docs" / "hinh" / "cay_quyet_dinh_sklearn.png"
+HINH = GOC / "images" / "cay_quyet_dinh_sklearn.png"     # thư mục images/ không nộp (.gitignore)
 
 TEN = {"A1": "Tổ hợp", "A2": "Điểm", "A3": "Lĩnh vực", "A4": "Định hướng"}
 NHAN = "Y"

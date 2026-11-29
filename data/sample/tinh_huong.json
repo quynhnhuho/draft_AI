@@ -3,44 +3,179 @@
   "lo_trinh": [
     {
       "ten": "TH1 – Tân sinh viên, học bình thường (18 TC/kỳ)",
-      "hoc_ky": 1, "da_dat": [], "rot": [], "hoc_vuot": false
+      "hoc_ky": 1,
+      "da_dat": [],
+      "rot": [],
+      "hoc_vuot": false
     },
     {
       "ten": "TH2 – Sau HK1, rớt Cơ sở Toán trong CNTT (COMP1800)",
       "hoc_ky": 2,
-      "da_dat": ["POLI2001", "POLI1903", "PSYC1001", "COMP1010", "COMP1802", "COMP1801"],
-      "rot": ["COMP1800"], "hoc_vuot": false
+      "da_dat": [
+        "POLI2001",
+        "POLI1903",
+        "PSYC1001",
+        "COMP1010",
+        "COMP1802",
+        "COMP1801"
+      ],
+      "rot": [
+        "COMP1800"
+      ],
+      "hoc_vuot": false
     },
     {
       "ten": "TH3 – Sau HK1, đạt hết, muốn học vượt (22 TC/kỳ)",
       "hoc_ky": 2,
-      "da_dat": ["POLI2001", "POLI1903", "PSYC1001", "COMP1800", "COMP1010", "COMP1802", "COMP1801"],
-      "rot": [], "hoc_vuot": true
+      "da_dat": [
+        "POLI2001",
+        "POLI1903",
+        "PSYC1001",
+        "COMP1800",
+        "COMP1010",
+        "COMP1802",
+        "COMP1801"
+      ],
+      "rot": [],
+      "hoc_vuot": true
+    }
+  ],
+  "lo_trinh_khong_hop_le": [
+    {
+      "ten": "TH4 – Nhập sai: khai đã đạt Lập trình nâng cao (COMP1013) nhưng chưa học Lập trình cơ bản",
+      "hoc_ky": 3,
+      "da_dat": [
+        "COMP1013"
+      ],
+      "rot": [],
+      "hoc_vuot": false
+    },
+    {
+      "ten": "TH5 – Nhập sai: mã học phần không có trong CTĐT, một học phần vừa đạt vừa rớt",
+      "hoc_ky": 2,
+      "da_dat": [
+        "ABC9999",
+        "COMP1010"
+      ],
+      "rot": [
+        "COMP1010"
+      ],
+      "hoc_vuot": false
     }
   ],
   "tu_van_nganh": [
     {
-      "ten": "Suy diễn tiến – ĐGNL, thích lập trình và thiết kế học liệu, muốn làm EdTech",
+      "ten": "Suy diễn tiến 1 – ĐGNL, thích lập trình và thiết kế học liệu, muốn làm EdTech",
       "user": {
-        "phuong_thuc": "DGNL", "khu_vuc": "KV2", "diem_dgnl": 8.0,
-        "HB_mon1": 8.5, "mon_hb2": "Tin", "HB_mon2": 9.0,
-        "thich_lap_trinh": true, "thich_du_lieu": false, "thich_thiet_ke_hoc_lieu": true, "thich_day_hoc": false,
-        "lap_trinh_vien": false, "phan_tich_du_lieu": false, "giao_vien": false, "chuyen_vien_edtech": true
+        "phuong_thuc": "DGNL",
+        "khu_vuc": "KV2",
+        "diem_dgnl": 8.0,
+        "HB_mon1": 8.5,
+        "mon_hb2": "Tin",
+        "HB_mon2": 9.0,
+        "thich_lap_trinh": true,
+        "thich_du_lieu": false,
+        "thich_thiet_ke_hoc_lieu": true,
+        "thich_day_hoc": false,
+        "lap_trinh_vien": false,
+        "phan_tich_du_lieu": false,
+        "giao_vien": false,
+        "chuyen_vien_edtech": true
+      }
+    },
+    {
+      "ten": "Suy diễn tiến 2 – THPT, thích dạy học và lập trình, muốn làm giáo viên",
+      "user": {
+        "phuong_thuc": "THPT",
+        "khu_vuc": "KV1",
+        "diem_Toan": 8.0,
+        "diem_Anh": 7.5,
+        "diem_Ly": 7.0,
+        "diem_Hoa": null,
+        "diem_Sinh": null,
+        "diem_Tin": 8.5,
+        "thich_lap_trinh": true,
+        "thich_du_lieu": false,
+        "thich_thiet_ke_hoc_lieu": false,
+        "thich_day_hoc": true,
+        "lap_trinh_vien": false,
+        "phan_tich_du_lieu": false,
+        "giao_vien": true,
+        "chuyen_vien_edtech": false
+      }
+    },
+    {
+      "ten": "Suy diễn tiến 3 – THPT điểm thấp, có môn bị điểm liệt: chưa đủ điều kiện ngành nào",
+      "user": {
+        "phuong_thuc": "THPT",
+        "khu_vuc": "KV3",
+        "diem_Toan": 5.0,
+        "diem_Anh": 4.0,
+        "diem_Ly": 1.0,
+        "diem_Hoa": null,
+        "diem_Sinh": null,
+        "diem_Tin": 5.5,
+        "thich_lap_trinh": true,
+        "thich_du_lieu": false,
+        "thich_thiet_ke_hoc_lieu": false,
+        "thich_day_hoc": false,
+        "lap_trinh_vien": true,
+        "phan_tich_du_lieu": false,
+        "giao_vien": false,
+        "chuyen_vien_edtech": false
+      }
+    }
+  ],
+  "so_thich": [
+    {
+      "ten": "Chỉ biết sở thích: dạy học + lập trình",
+      "user": {
+        "thich_day_hoc": true,
+        "thich_lap_trinh": true
+      }
+    },
+    {
+      "ten": "Chỉ biết sở thích: dữ liệu",
+      "user": {
+        "thich_du_lieu": true
       }
     }
   ],
   "kiem_tra_dieu_kien": [
     {
-      "ten": "Suy diễn lùi – THPT Toán 8, Anh 7, Lý 7, KV3 → ngành CNTT",
+      "ten": "Suy diễn lùi 1 – THPT Toán 8, Anh 7, Lý 7, KV3 → ngành CNTT",
       "nganh": "CNTT",
-      "user": {"phuong_thuc": "THPT", "khu_vuc": "KV3", "diem_Toan": 8.0, "diem_Anh": 7.0, "diem_Ly": 7.0,
-               "diem_Hoa": null, "diem_Sinh": null, "diem_Tin": null}
+      "user": {
+        "phuong_thuc": "THPT",
+        "khu_vuc": "KV3",
+        "diem_Toan": 8.0,
+        "diem_Anh": 7.0,
+        "diem_Ly": 7.0,
+        "diem_Hoa": null,
+        "diem_Sinh": null,
+        "diem_Tin": null
+      }
     },
     {
-      "ten": "Suy diễn lùi – THPT Toán 7, Anh 6.2, Lý 6, KV1 → ngành Sư phạm Tin học",
+      "ten": "Suy diễn lùi 2 – THPT Toán 7, Anh 6.2, Lý 6, KV1 → ngành Sư phạm Tin học",
       "nganh": "SPTH",
-      "user": {"phuong_thuc": "THPT", "khu_vuc": "KV1", "diem_Toan": 7.0, "diem_Anh": 6.2, "diem_Ly": 6.0,
-               "diem_Hoa": null, "diem_Sinh": null, "diem_Tin": null}
+      "user": {
+        "phuong_thuc": "THPT",
+        "khu_vuc": "KV1",
+        "diem_Toan": 7.0,
+        "diem_Anh": 6.2,
+        "diem_Ly": 6.0,
+        "diem_Hoa": null,
+        "diem_Sinh": null,
+        "diem_Tin": null
+      }
+    },
+    {
+      "ten": "Suy diễn lùi 3 – mới biết phương thức THPT → ngành Công nghệ giáo dục (thiếu dữ kiện, cần hỏi thêm)",
+      "nganh": "CNGD",
+      "user": {
+        "phuong_thuc": "THPT"
+      }
     }
   ]
 }

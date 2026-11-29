@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-from ..nlu.preprocess import normalize
+from ...nlu.preprocess import normalize
 
 # Từ đứng ngay sau "ngành" nhưng không phải tên ngành
 _TU_CHUNG = set("""
