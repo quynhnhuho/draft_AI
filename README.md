@@ -115,7 +115,7 @@ máy không cài được TensorFlow).
 | C2 – ID3 hai tầng, cây scikit-learn, rút luật, lưu hình vào `images/` | `python -m src.advisor.kiem_chung_sklearn` |
 | C3 – huấn luyện lại (Colab hoặc Jupyter) | mở `notebooks/N31_De03_Train.ipynb`, chạy hết; giải nén `models.zip` vào `models/` |
 | C4 – đánh giá end-to-end 44 lượt hội thoại | `python -m src.app.chatbot.danh_gia` |
-| Toàn bộ kiểm thử (100 test) | `pytest -q` |
+| Toàn bộ kiểm thử tự động (100 test, `src/app/tests/`) | `pytest -q` |
 
 ## 5. Cấu trúc thư mục
 
@@ -125,19 +125,19 @@ Nhom31_De03/
 ├── .gitignore            bỏ qua venv/, __pycache__/, logs/, dữ liệu lớn
 ├── README.md             thành viên, cài đặt, cách chạy, nguồn dữ liệu
 ├── requirements.txt      thư viện kèm phiên bản (tensorflow==2.21.0, keras==3.15.1, …)
-├── demo.py               chạy Chức năng 1 – 3 trên dữ liệu mẫu
-├── src/                  mã nguồn
+├── demo.py               chạy Chức năng 1 – 3 trên dữ liệu mẫu (nằm riêng ở thư mục gốc)
+├── src/                  mã nguồn – chỉ gồm 4 chức năng
 │   ├── planner/          C1 – tìm kiếm: model.py, bfs.py, a_sao.py, nhanh_can.py, dieu_phoi.py
 │   ├── advisor/          C2 – tập luật, suy diễn: rules.py, inference.py, facts.py, diem.py, tu_van.py,
 │   │                          tham_so.py, kiem_chung_sklearn.py (ID3)
 │   ├── nlu/              C3 – TensorFlow/Keras: preprocess.py, classifier.py (+ script thử nghiệm train_*.py)
-│   ├── app/              C4 – ứng dụng tích hợp: server.py (Flask), __main__.py (python -m src.app),
-│   │   ├── chatbot/           engine.py (định tuyến, ngưỡng, chuyển cán bộ), flows.py, entities.py, kb.py,
-│   │   │                      pham_vi.py, danh_gia.py
-│   │   ├── web/               markdown_lite.py (câu trả lời → HTML đã escape)
-│   │   ├── templates/         index.html
-│   │   └── static/            css/, js/, img/ (logo, favicon)
-│   └── tests/            pytest (100 test) + kịch bản hội thoại scenarios.yaml
+│   └── app/              C4 – ứng dụng tích hợp: server.py (Flask), __main__.py (python -m src.app),
+│       ├── chatbot/           engine.py (định tuyến, ngưỡng, chuyển cán bộ), flows.py, entities.py, kb.py,
+│       │                      pham_vi.py, danh_gia.py
+│       ├── web/               markdown_lite.py (câu trả lời → HTML đã escape)
+│       ├── templates/         index.html
+│       ├── static/            css/, js/, img/ (logo, favicon)
+│       └── tests/             kiểm thử tự động C1–C4 (pytest, 100 test) + kịch bản hội thoại scenarios.yaml
 ├── data/                 dữ liệu đầy đủ (mục 6)
 │   └── sample/           dữ liệu mẫu đủ để chạy demo.py
 ├── models/               mô hình đã huấn luyện intent_model.keras + tokenizer, nhãn, ngưỡng, số liệu

@@ -1,4 +1,4 @@
-"""Đánh giá end-to-end Chức năng 4 trên src/tests/scenarios.yaml.
+"""Đánh giá end-to-end Chức năng 4 trên src/app/tests/scenarios.yaml.
 
     python -m src.app.chatbot.danh_gia                         # mô hình chính (Keras) trong models/
     python -m src.app.chatbot.danh_gia --backend nb            # baseline Naive Bayes
@@ -27,7 +27,7 @@ from .kb import KnowledgeBase
 from .schema import DialogueState
 
 ROOT = Path(__file__).resolve().parents[3]
-SCENARIOS = ROOT / "src" / "tests" / "scenarios.yaml"
+SCENARIOS = ROOT / "src" / "app" / "tests" / "scenarios.yaml"
 _CHUA_DAT = object()
 
 
@@ -121,7 +121,7 @@ def bao_cao(kq: list[KetQuaLuot], th: dict, ten_mo_hinh: str, tau: float) -> str
     pct = lambda a, b: f"{a}/{b} ({a / b:.0%})" if b else "–"  # noqa: E731
     dong = [
         f"# Đánh giá end-to-end Chức năng 4\n",
-        f"Bộ phân loại: **{ten_mo_hinh}** · τ = {tau:.2f} · kịch bản: `src/tests/scenarios.yaml` "
+        f"Bộ phân loại: **{ten_mo_hinh}** · τ = {tau:.2f} · kịch bản: `src/app/tests/scenarios.yaml` "
         f"({th['so_hoi_thoai']} hội thoại, {th['so_luot']} lượt)\n",
         "| Chỉ số | Kết quả |", "|---|---|",
         f"| Lượt đạt mọi kỳ vọng | {pct(th['luot_dat'], th['so_luot'])} |",
