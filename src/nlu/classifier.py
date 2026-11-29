@@ -220,7 +220,7 @@ class KeywordClassifier:
 
 
 def check_preprocess(cfg: dict) -> list[str]:
-    """Cảnh báo khi tiền xử lý lúc chạy khác lúc huấn luyện (lỗi 7.10 trong HUONG_DAN_DO_AN)."""
+    """Cảnh báo khi tiền xử lý lúc chạy khác lúc huấn luyện."""
     want = cfg.get("word_segmenter", "none") if cfg.get("use_word_segment", False) else "none"
     have = word_segmenter()
     if want != have:

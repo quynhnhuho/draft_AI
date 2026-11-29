@@ -5,11 +5,11 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from app import GOI_Y, create_app
+from src.app.server import GOI_Y, create_app
 from src.nlu.classifier import KeywordClassifier, load_classifier
-from src.web.markdown_lite import to_html
+from src.app.web.markdown_lite import to_html
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.fixture
@@ -141,6 +141,7 @@ def test_du_lieu_mau_khop_du_lieu_day_du():
     s = ROOT / "data" / "sample"
     assert filecmp.cmp(s / "hoc_phan.csv", ROOT / "data" / "hoc_phan.csv", shallow=False)
     assert filecmp.cmp(s / "survey.csv", ROOT / "data" / "survey.csv", shallow=False)
+    assert filecmp.cmp(s / "tuyen_sinh_2026.json", ROOT / "data" / "tuyen_sinh_2026.json", shallow=False)
     full = set(pd.read_csv(ROOT / "data" / "intents.csv", encoding="utf-8-sig")["text"])
     test = pd.read_csv(s / "intents_test.csv")
     assert len(test) == 99 and set(test["text"]) <= full and test["label"].nunique() == 11
@@ -156,5 +157,24 @@ def test_demo_chay_du_ba_chuc_nang(capsys):
     demo.main([])
     out = capsys.readouterr().out
     for s in ["CHỨC NĂNG 1", "BFS", "A*", "Nhánh cận", "Ba thuật toán cùng ra", "CHỨC NĂNG 2", "Kết luận: Có",
-              "Kết luận: Không", "Nút gốc", "CHỨC NĂNG 3", "Macro F1", "KHỚP"]:
+              "Kết luận: Không", "Kết luận: Chưa đủ thông tin", "chatbot sẽ hỏi lần lượt", "Nút gốc", "Tầng 2",
+              "Tập luật rút trích", "phù hợp nhất", "CHỨC NĂNG 3", "Macro F1", "KHỚP", "câu dự đoán sai",
+              "τ đang dùng", "cần học trước COMP1010", "Không có học phần: ABC9999", "TỔNG KẾT"]:
         assert s in out, s
+    assert "LỖI:" not in out                                   # mọi lộ trình đều thỏa ràng buộc
+
+
+def test_demo_chi_can_du_lieu_mau(tmp_path):
+    """demo.py chỉ đọc data/sample/ (và models/): mọi đường dẫn dữ liệu trong demo đều nằm trong data/sample/."""
+    import re
+    code = (ROOT / "demo.py").read_text(encoding="utf-8")
+    assert not re.search(r'ROOT / "data" / "(?!sample)', code)
+    assert 'os.environ.setdefault("TUYEN_SINH_JSON", str(SAMPLE / "tuyen_sinh_2026.json"))' in code
+    import subprocess
+    import sys
+    out = tmp_path / "kq.txt"                    # tiến trình riêng: tham số C2 nạp từ đầu theo demo.py
+    r = subprocess.run([sys.executable, "demo.py", "c1", "c2", "--luu", str(out)], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf-8", timeout=300)
+    assert r.returncode == 0, r.stderr[-2000:]
+    kq = out.read_text(encoding="utf-8")
+    assert "CHỨC NĂNG 1" in kq and "Tham số: data/sample/tuyen_sinh_2026.json" in kq

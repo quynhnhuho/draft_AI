@@ -5,7 +5,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-KB_PATH = Path(__file__).resolve().parents[2] / "data" / "knowledge_base.json"
+KB_PATH = Path(__file__).resolve().parents[3] / "data" / "knowledge_base.json"
 
 
 @dataclass

@@ -1,11 +1,12 @@
 """Chức năng 4 – Chatbot tư vấn tuyển sinh Khoa CNTT (web Flask + HTML/CSS/JS).
 
-    python app.py                 → mở http://127.0.0.1:5000
-    python app.py --port 8000     → đổi cổng
-    python app.py --nb            → dùng baseline Naive Bayes (máy không cài được TensorFlow)
+Chạy từ thư mục gốc của dự án:
+    python -m src.app                 → mở http://127.0.0.1:5000
+    python -m src.app --port 8000     → đổi cổng
+    python -m src.app --nb            → dùng baseline Naive Bayes (máy không cài được TensorFlow)
 
-Web chỉ là giao diện: mọi xử lý nằm trong mã Python của nhóm
-  câu hỏi → src/nlu (C3, mô hình Keras models/intent_model.keras) → src/chatbot/engine.py
+Web chỉ là giao diện (src/app/templates, src/app/static): mọi xử lý nằm trong mã Python của nhóm
+  câu hỏi → src/nlu (C3, mô hình Keras models/intent_model.keras) → src/app/chatbot/engine.py
           → trả lời từ data/knowledge_base.json (kèm nguồn + năm áp dụng)
           → hoặc gọi src/advisor (C2, suy diễn tiến/lùi) / src/planner (C1, A* + nhánh cận).
 Không dùng dịch vụ ngoài, không cần khóa API.
@@ -18,6 +19,7 @@ import datetime as dt
 import json
 import os
 import threading
+import sys
 import uuid
 from pathlib import Path
 
@@ -26,17 +28,21 @@ os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
 
 from flask import Flask, abort, jsonify, render_template, request, send_from_directory  # noqa: E402
 
+THU_MUC_DU_AN = Path(__file__).resolve().parents[2]
+if str(THU_MUC_DU_AN) not in sys.path:          # cho phép cả "python src/app/server.py"
+    sys.path.insert(0, str(THU_MUC_DU_AN))
+
 from src.advisor.tham_so import MON, MON_HB2, NAM, TEN_MON, tu_ma_kb  # noqa: E402
-from src.chatbot.engine import LOG_DIR, ChatEngine, module_status  # noqa: E402
-from src.chatbot.entities import DINH_HUONG, SO_THICH, TEN_DINH_HUONG, TEN_SO_THICH  # noqa: E402
-from src.chatbot.kb import KnowledgeBase  # noqa: E402
-from src.chatbot.schema import BotReply, DialogueState  # noqa: E402
+from src.app.chatbot.engine import LOG_DIR, ChatEngine, module_status  # noqa: E402
+from src.app.chatbot.entities import DINH_HUONG, SO_THICH, TEN_DINH_HUONG, TEN_SO_THICH  # noqa: E402
+from src.app.chatbot.kb import KnowledgeBase  # noqa: E402
+from src.app.chatbot.schema import BotReply, DialogueState  # noqa: E402
 from src.nlu.classifier import load_classifier, load_threshold  # noqa: E402
-from src.web.markdown_lite import to_html  # noqa: E402
+from src.app.web.markdown_lite import to_html  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent           # src/app: chứa templates/ và static/
 
-# Câu hỏi gợi ý: chỉ giữ câu đã kiểm tra chatbot trả lời được (tests/test_web.py).
+# Câu hỏi gợi ý: chỉ giữ câu đã kiểm tra chatbot trả lời được (src/tests/test_web.py).
 GOI_Y = [
     "Điểm chuẩn ngành Công nghệ Thông tin năm gần nhất?",
     "Các phương thức xét tuyển năm 2026",
@@ -268,7 +274,10 @@ def create_app(classifier=None, log_dir: Path = LOG_DIR) -> Flask:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Chatbot tư vấn tuyển sinh Khoa CNTT – HCMUE")
+    for stream in (sys.stdout, sys.stderr):        # in được tiếng Việt trên cửa sổ lệnh Windows
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(prog="python -m src.app", description="Chatbot tư vấn tuyển sinh Khoa CNTT – HCMUE")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=5000)
     ap.add_argument("--nb", action="store_true", help="dùng baseline Naive Bayes thay cho mô hình Keras")

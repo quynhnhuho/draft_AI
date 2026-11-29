@@ -1,11 +1,31 @@
+# ---- Môi trường ảo Python (KHÔNG nộp)
+.venv/
+venv/
+env/
+.conda/
+
+# ---- File biên dịch / bộ nhớ đệm (KHÔNG nộp)
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
-logs/*
-!logs/.gitkeep
+.ipynb_checkpoints/
+*.egg-info/
+
+# ---- Dữ liệu lớn, sản phẩm phụ khi chạy (KHÔNG nộp)
+# Dữ liệu đầy đủ của nhóm đều < 1 MB nên được commit trong data/; dữ liệu thô / tải về đặt ở các thư mục dưới.
+data/raw/
+data/large/
+data/external/
+*.zip
+*.tar.gz
+*.h5
+*.parquet
+images/
+logs/
+
+# ---- Mô hình: chỉ commit mô hình đã huấn luyện dùng cho chatbot (mỗi file < 2 MB)
 models/*
 !models/.gitkeep
-# Mô hình C3 dùng khi chạy chatbot (mỗi file < 2 MB) – được commit để cả nhóm chạy được ngay
 !models/intent_model.keras
 !models/tokenizer.json
 !models/labels.json
@@ -13,15 +33,8 @@ models/*
 !models/nb_pipeline.pkl
 !models/metrics_c3.json
 !models/threshold_config.json
-# Sản phẩm phụ khi chạy notebook huấn luyện cục bộ
-images/
-*.zip
-.venv/
-venv/
-env/
-.ipynb_checkpoints/
-.conda/
+
+# ---- Bí mật, file hệ điều hành (KHÔNG nộp)
 .env
-*.egg-info/
 .DS_Store
 Thumbs.db

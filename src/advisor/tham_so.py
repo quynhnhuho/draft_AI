@@ -2,10 +2,14 @@
 from __future__ import annotations
 
 import json
+import os
 from decimal import Decimal
 from pathlib import Path
 
-DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "tuyen_sinh_2026.json"
+# Mặc định đọc data/tuyen_sinh_2026.json; demo.py đặt biến môi trường TUYEN_SINH_JSON để chạy chỉ với
+# dữ liệu mẫu data/sample/tuyen_sinh_2026.json (bản sao giống hệt, kiểm tra trong src/tests/test_web.py).
+DATA_PATH = Path(os.environ.get("TUYEN_SINH_JSON") or
+                 Path(__file__).resolve().parents[2] / "data" / "tuyen_sinh_2026.json")
 
 _RAW: dict = json.loads(DATA_PATH.read_text(encoding="utf-8"))
 

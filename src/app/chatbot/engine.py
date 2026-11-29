@@ -8,11 +8,11 @@ import re
 import time
 from pathlib import Path
 
-from ..advisor import tu_van as c2
-from ..advisor.tham_so import TEN_MON, nguon_trich_dan, ten_nganh, tu_ma_kb
-from ..nlu.preprocess import normalize
-from ..planner import dieu_phoi
-from ..planner.model import (MAX_TC_BINH_THUONG, MAX_TC_HOC_VUOT, NAM_AP_DUNG, NGUON_CTDT,
+from ...advisor import tu_van as c2
+from ...advisor.tham_so import TEN_MON, nguon_trich_dan, ten_nganh, tu_ma_kb
+from ...nlu.preprocess import normalize
+from ...planner import dieu_phoi
+from ...planner.model import (MAX_TC_BINH_THUONG, MAX_TC_HOC_VUOT, NAM_AP_DUNG, NGUON_CTDT,
                              doc_du_lieu, hk1_co_dinh, kiem_tra_dau_vao, tao_bai_toan, ten_hoc_ky)
 from . import flows
 from .entities import DINH_HUONG, SO_THICH, TEN_DINH_HUONG, TEN_SO_THICH, Entities, _find_majors, extract
@@ -20,7 +20,7 @@ from .kb import KnowledgeBase, format_facts
 from .pham_vi import kiem_tra_pham_vi
 from .schema import BotReply, DialogueState
 
-LOG_DIR = Path(__file__).resolve().parents[2] / "logs"
+LOG_DIR = Path(__file__).resolve().parents[3] / "logs"
 
 KB_INTENTS = {
     "diem_chuan": "điểm chuẩn",
@@ -36,7 +36,7 @@ KB_INTENTS = {
 ELIGIBILITY_CUES = ("đủ điều kiện", "có đậu", "đậu không", "đỗ không", "có đỗ",
                     "vào được", "trúng tuyển", "có vào", "đủ điểm")
 
-# LUẬT ƯU TIÊN (mục 7.2 HUONG_DAN_DO_AN): câu có ngành của Khoa + một cụm hỏi "đủ điều kiện/đậu…"
+# LUẬT ƯU TIÊN (luật ưu tiên của C4): câu có ngành của Khoa + một cụm hỏi "đủ điều kiện/đậu…"
 # → luôn đi vào suy diễn lùi của C2, kể cả khi mô hình đoán ý định khác. Cụm từ hẹp hơn
 # ELIGIBILITY_CUES để không bắt nhầm câu điểm chuẩn ("điểm trúng tuyển ngành CNTT…"): trên 660 câu
 # của data/intents.csv chỉ trùng 2 câu (đều là "em được 27đ, có đủ điểm vào CNTT không").
@@ -378,14 +378,14 @@ def module_status(classifier=None, kb: KnowledgeBase | None = None) -> dict[str,
     """Trạng thái các mô-đun – hiện ở sidebar để kiểm tra trước khi demo."""
     out: dict[str, str] = {}
     try:
-        from ..planner import a_sao, nhanh_can  # noqa: F401
+        from ...planner import a_sao, nhanh_can  # noqa: F401
         courses = doc_du_lieu()
         out["C1 – Lộ trình (A*, nhánh cận)"] = f"sẵn sàng · {len(courses)} học phần"
     except Exception as exc:  # hiển thị lỗi thay vì làm sập giao diện
         out["C1 – Lộ trình (A*, nhánh cận)"] = f"lỗi: {exc}"
     try:
-        from ..advisor import inference
-        from ..advisor.rules import RULES
+        from ...advisor import inference
+        from ...advisor.rules import RULES
         assert callable(inference.forward_chaining) and callable(inference.backward_chaining)
         out["C2 – Hệ luật (suy diễn tiến/lùi)"] = f"sẵn sàng · {len(RULES)} luật"
     except Exception as exc:

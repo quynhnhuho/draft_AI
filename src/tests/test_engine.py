@@ -1,10 +1,10 @@
 """Kiểm thử chatbot (C4) với bộ phân loại từ khóa tạm thời.  Chạy: pytest -q"""
 import pytest
 
-from src.chatbot.engine import ChatEngine
-from src.chatbot.entities import extract, parse_score
-from src.chatbot.kb import KnowledgeBase
-from src.chatbot.schema import DialogueState
+from src.app.chatbot.engine import ChatEngine
+from src.app.chatbot.entities import extract, parse_score
+from src.app.chatbot.kb import KnowledgeBase
+from src.app.chatbot.schema import DialogueState
 from src.nlu.classifier import KeywordClassifier
 from src.nlu.preprocess import normalize
 

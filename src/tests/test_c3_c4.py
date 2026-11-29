@@ -9,16 +9,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.chatbot.engine import ChatEngine, module_status
-from src.chatbot.entities import _find_majors
-from src.chatbot.kb import KnowledgeBase
-from src.chatbot.pham_vi import kiem_tra_pham_vi
-from src.chatbot.schema import DialogueState
+from src.app.chatbot.engine import ChatEngine, module_status
+from src.app.chatbot.entities import _find_majors
+from src.app.chatbot.kb import KnowledgeBase
+from src.app.chatbot.pham_vi import kiem_tra_pham_vi
+from src.app.chatbot.schema import DialogueState
 from src.nlu.classifier import (KeywordClassifier, KerasTokenizerLite, Prediction, load_classifier,
                                 load_threshold, pad, read_config)
 from src.nlu.preprocess import normalize, preprocess
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 MODELS = ROOT / "models"
 co_mo_hinh = pytest.mark.skipif(not (MODELS / "config.json").exists(), reason="chưa có models/config.json")
 
@@ -257,7 +257,7 @@ def test_kich_ban_end_to_end():
     pytest.importorskip("yaml")
     pytest.importorskip("tensorflow")
     pytest.importorskip("underthesea")
-    from src.chatbot.danh_gia import main
+    from src.app.chatbot.danh_gia import main
 
     th = main(["--backend", "keras"])
     assert th["so_lieu_co_nguon"][0] == th["so_lieu_co_nguon"][1]          # 100% số liệu có nguồn + năm

@@ -1,4 +1,4 @@
-/* HCMUE FIT Chat – mã giao diện. Mọi xử lý AI nằm ở máy chủ Python (app.py → src/). */
+/* HCMUE FIT Chat – mã giao diện. Mọi xử lý AI nằm ở máy chủ Python (src/app/server.py → src/). */
 (function () {
   "use strict";
 
@@ -56,7 +56,7 @@
   function addBot(reply, opts = {}) {
     const el = document.createElement("div");
     el.className = "msg bot" + (reply.handoff ? " handoff" : "");
-    // reply.html do máy chủ tạo từ markdown đã escape (src/web/markdown_lite.py)
+    // reply.html do máy chủ tạo từ markdown đã escape (src/app/web/markdown_lite.py)
     el.innerHTML = `<p class="msg-meta">Trợ lý Tuyển sinh  ·  ${escapeHtml(reply.time || now())}</p>
       <div class="bubble">${reply.html}</div>`;
     if (!opts.welcome) {

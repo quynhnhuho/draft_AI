@@ -5,10 +5,10 @@ import re
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Callable
 
-from ..advisor.tham_so import DINH_HUONG as KHOA_DINH_HUONG
-from ..advisor.tham_so import MON, MON_HB2
-from ..advisor.tham_so import SO_THICH as KHOA_SO_THICH
-from ..nlu.preprocess import normalize
+from ...advisor.tham_so import DINH_HUONG as KHOA_DINH_HUONG
+from ...advisor.tham_so import MON, MON_HB2
+from ...advisor.tham_so import SO_THICH as KHOA_SO_THICH
+from ...nlu.preprocess import normalize
 from .entities import Entities, extract, parse_diem_mon
 from .schema import BotReply, DialogueState
 
@@ -220,7 +220,7 @@ def start_flow(flow: str, text: str, e: Entities, state: DialogueState, engine: 
     so_thich = list(state.slots.get("so_thich") or []) if flow == "tu_van_nganh" else []
     reply = _ask_or_finish(state, engine)
     if so_thich and state.active_flow == "tu_van_nganh":      # còn hỏi tiếp → trả lời trước phần sở thích
-        from ..advisor.tu_van import markdown_so_thich
+        from ...advisor.tu_van import markdown_so_thich
         from .entities import TEN_SO_THICH
         dau = markdown_so_thich({k: True for k in so_thich}, [TEN_SO_THICH[k] for k in so_thich])
         if "game" in normalize(text):
