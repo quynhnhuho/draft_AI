@@ -42,7 +42,7 @@ from src.app.web.markdown_lite import to_html  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent           # src/app: chứa templates/ và static/
 
-# Câu hỏi gợi ý: chỉ giữ câu đã kiểm tra chatbot trả lời được (src/tests/test_web.py).
+# Câu hỏi gợi ý: chỉ giữ câu đã kiểm tra chatbot trả lời được (src/app/tests/test_web.py).
 GOI_Y = [
     "Điểm chuẩn ngành Công nghệ Thông tin năm gần nhất?",
     "Các phương thức xét tuyển năm 2026",

@@ -7,7 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 
 # Mặc định đọc data/tuyen_sinh_2026.json; demo.py đặt biến môi trường TUYEN_SINH_JSON để chạy chỉ với
-# dữ liệu mẫu data/sample/tuyen_sinh_2026.json (bản sao giống hệt, kiểm tra trong src/tests/test_web.py).
+# dữ liệu mẫu data/sample/tuyen_sinh_2026.json (bản sao giống hệt, kiểm tra trong src/app/tests/test_web.py).
 DATA_PATH = Path(os.environ.get("TUYEN_SINH_JSON") or
                  Path(__file__).resolve().parents[2] / "data" / "tuyen_sinh_2026.json")
 

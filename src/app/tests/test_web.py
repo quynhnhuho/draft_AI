@@ -9,7 +9,7 @@ from src.app.server import GOI_Y, create_app
 from src.nlu.classifier import KeywordClassifier, load_classifier
 from src.app.web.markdown_lite import to_html
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 @pytest.fixture

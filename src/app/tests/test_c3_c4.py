@@ -18,7 +18,7 @@ from src.nlu.classifier import (KeywordClassifier, KerasTokenizerLite, Predictio
                                 load_threshold, pad, read_config)
 from src.nlu.preprocess import normalize, preprocess
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 MODELS = ROOT / "models"
 co_mo_hinh = pytest.mark.skipif(not (MODELS / "config.json").exists(), reason="chưa có models/config.json")
 
